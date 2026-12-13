@@ -34,7 +34,6 @@ in
     playerctl
     lazydocker
     opencode
-    (mv.version "ollama-cuda" "0.40.21")
 
     # Gaming
     protonup-ng
