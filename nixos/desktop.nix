@@ -70,8 +70,13 @@
     ];
   };
   networking.firewall = {
+    interfaces = {
+      "tailscale0".allowedTCPPorts = [ 
+        25565 # Minecraft
+        9119 # Hermes
+      ];
+    };
     allowedTCPPorts = [
-      25565 # Minecraft
     ];
     allowedUDPPorts = [
       41641 # Tailscale
