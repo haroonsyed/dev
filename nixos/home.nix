@@ -1,6 +1,9 @@
 { config, pkgs, inputs, ... }: 
 let
-  mv = inputs.multiverse.multiverse.${pkgs.system}.versions;
+  mv = inputs.multiverse.lib.mkMultiverse {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
 in
 {
   
@@ -30,11 +33,13 @@ in
     pamixer
     playerctl
     lazydocker
+    opencode
+    (mv.version "ollama-cuda" "0.40.21")
 
     # Gaming
     protonup-ng
     discord
-    (mv.moonlight-qt."6.2.0")
+    (mv.version "moonlight-qt" "6.2.0")
     prismlauncher
     lutris
 
