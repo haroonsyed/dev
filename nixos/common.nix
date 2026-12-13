@@ -99,6 +99,14 @@
     };
   };
 
+  # Z Swap for performance
+  zramSwap = {
+    enable = true;
+    priority = 100;
+    algorithm = "lz4";
+    memoryPercent = 50;
+  };
+
   # NVIDIA Base Graphics (might be good idea to move this to laptop/desktop in case you get a new laptop w/o nvidia)
   hardware.graphics = {
     enable = true;
