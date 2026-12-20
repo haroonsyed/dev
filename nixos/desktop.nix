@@ -48,7 +48,10 @@
         exemptions:
           usernames: []
           runtimeClasses: []
-          namespaces: [kube-system]
+          # kube-system: Cilium etc. tailscale: operator + ProxyGroup proxies
+          # run privileged (TUN device creation, DNAT rules) -- see
+          # ~/dev/homelab apps/tailscale-*.yaml. App namespaces stay restricted.
+          namespaces: [kube-system tailscale]
   '';
   services.k3s = {
     enable = true;
