@@ -1,6 +1,7 @@
 *
 !fuzzel/
 !hypr/
+!hypr/**
 !wayle/
 !wayle/**
 !hyprpanel/
@@ -21,6 +22,7 @@ sunshine/sunshine.log
 wayle/runtime.toml
 wayle/schema.json
 hypr/colors.conf
+hypr/colors.lua
 kitty/colors.conf
 wayle/colors.toml
 wayle/themes/schema.json
