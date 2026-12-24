@@ -157,6 +157,9 @@
 
   # VPN
   services.tailscale.enable = true;
+  # Workaround tailscale#20858: Linux UDP GSO batches exceeding the path
+  # PMTU are dropped wholesale (EMSGSIZE); disable UDP GSO in tailscaled.
+  systemd.services.tailscaled.environment.TS_DEBUG_DISABLE_UDP_GSO = "true";
   # Allow unfree packages (Say nvidia drivers)
   nixpkgs.config.allowUnfree = true;
   # Allow flakes
