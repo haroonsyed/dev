@@ -146,6 +146,12 @@
   # User Account
   environment.localBinInPath = true;
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    libxkbcommon
+    libx11
+    libxi
+    libxtst
+  ];
   users.users.haroonsyed = {
     isNormalUser = true;
     description = "haroonsyed";
