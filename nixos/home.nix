@@ -6,7 +6,8 @@ let
   };
 in
 {
-  
+  imports = [ inputs.hermes-agent.homeManagerModules.default ];
+
   home.username = "haroonsyed";
   home.homeDirectory = "/home/haroonsyed";
   home.stateVersion = "25.05";
@@ -14,6 +15,13 @@ in
   targets.genericLinux.enable = true; # Work on non-nixos
   
   programs.home-manager.enable = true;
+
+  # Desktop client only. The remote gateway is the brain; no local
+  # services.hermes-agent means no gateway service or autostart.
+  programs.hermes-agent = {
+    enable = true;
+    desktop.enable = true;
+  };
   home.packages = with pkgs; [
     # TODO: Separate out gaming and dev stuff
     # That way I could clone and use at work
@@ -34,6 +42,7 @@ in
     playerctl
     lazydocker
     opencode
+    obsidian
 
     # Gaming
     protonup-ng
